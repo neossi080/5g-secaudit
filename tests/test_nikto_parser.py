@@ -1,0 +1,44 @@
+"""Parseur Nikto : en-têtes manquants, méthodes HTTP, CVE."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from modules.webscan import load_webscan, parse_nikto
+
+FIXTURES = Path(__file__).parent / "fixtures" / "open5gs"
+
+
+def test_parse_nikto_missing_headers_methods_cve() -> None:
+    text = (FIXTURES / "nikto.txt").read_text(encoding="utf-8")
+    parsed = parse_nikto(text)
+    assert parsed["target_ip"] == "192.168.10.8"
+    assert parsed["target_port"] == 9999
+    assert parsed["server"] is not None
+    assert "nginx" in parsed["server"]
+    assert "X-Frame-Options" in parsed["missing_headers"]
+    assert "X-Content-Type-Options" in parsed["missing_headers"]
+    assert parsed["allowed_methods"] == ["GET", "HEAD", "POST", "OPTIONS"]
+    assert "CVE-2021-23017" in parsed["cves"]
+    assert "OSVDB-3092" in parsed["osvdb"]
+
+
+def test_parse_nikto_empty() -> None:
+    parsed = parse_nikto("")
+    assert parsed["missing_headers"] == []
+    assert parsed["allowed_methods"] == []
+    assert parsed["cves"] == []
+    assert parsed["target_ip"] is None
+
+
+def test_load_webscan_missing() -> None:
+    empty = Path(__file__).parent / "fixtures" / "empty_core"
+    loaded = load_webscan(empty, core_name="openairinterface")
+    assert loaded["nikto"] is None
+    assert loaded["missing_files"] == ["nikto.txt"]
+
+
+def test_load_webscan_from_fixtures() -> None:
+    loaded = load_webscan(FIXTURES, core_name="open5gs")
+    assert loaded["missing_files"] == []
+    assert loaded["nikto"]["target_port"] == 9999

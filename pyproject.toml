@@ -1,0 +1,24 @@
+[project]
+name = "secaudit-5g"
+version = "0.1.0"
+description = "Cadre d'évaluation de la sécurité des cœurs 5G de laboratoire (reporting + checks défensifs)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "typer>=0.12",
+    "rich>=13.0",
+    "jinja2>=3.1",
+    "requests>=2.31",
+    "pymongo>=4.6",
+    "PyMySQL>=1.1",
+    "PyJWT>=2.8",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
