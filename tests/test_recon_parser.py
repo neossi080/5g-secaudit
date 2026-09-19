@@ -34,12 +34,15 @@ def test_parse_nmap_named_host() -> None:
 def test_parse_whatweb_title_and_server() -> None:
     text = (FIXTURES / "whatweb.txt").read_text(encoding="utf-8")
     parsed = parse_whatweb(text)
-    assert len(parsed["findings"]) == 2
+    assert len(parsed["findings"]) == 3
     first = parsed["findings"][0]
     assert first["url"].startswith("http://192.168.10.8:9999")
     assert first["status_code"] == 200
     assert first["title"] == "Open5GS"
     assert "nginx" in (first["http_server"] or "")
+    express = parsed["findings"][2]
+    assert express["x_powered_by"] == "Express"
+    assert express["url"].endswith(":3000")
 
 
 def test_parse_dirb_paths_and_directories() -> None:

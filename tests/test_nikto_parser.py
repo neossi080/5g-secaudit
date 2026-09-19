@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from modules.webscan import load_webscan, parse_nikto
+from modules.webscan import load_webscan, parse_dirb, parse_nikto, parse_whatweb
 
 FIXTURES = Path(__file__).parent / "fixtures" / "open5gs"
 
@@ -35,10 +35,31 @@ def test_load_webscan_missing() -> None:
     empty = Path(__file__).parent / "fixtures" / "empty_core"
     loaded = load_webscan(empty, core_name="openairinterface")
     assert loaded["nikto"] is None
-    assert loaded["missing_files"] == ["nikto.txt"]
+    assert loaded["whatweb"] is None
+    assert loaded["dirb"] is None
+    assert "nikto.txt" in loaded["missing_files"]
+    assert "whatweb.txt" in loaded["missing_files"]
+    assert "dirb.txt" in loaded["missing_files"]
 
 
 def test_load_webscan_from_fixtures() -> None:
     loaded = load_webscan(FIXTURES, core_name="open5gs")
     assert loaded["missing_files"] == []
     assert loaded["nikto"]["target_port"] == 9999
+    assert loaded["whatweb"]["findings"]
+    assert loaded["dirb"]["paths"]
+
+
+def test_webscan_parse_whatweb_x_powered_by() -> None:
+    text = (FIXTURES / "whatweb.txt").read_text(encoding="utf-8")
+    parsed = parse_whatweb(text)
+    express = next(item for item in parsed["findings"] if ":3000" in item["url"])
+    assert express["x_powered_by"] == "Express"
+    assert express["title"] == "Open5GS"
+
+
+def test_webscan_parse_dirb_paths() -> None:
+    text = (FIXTURES / "dirb.txt").read_text(encoding="utf-8")
+    parsed = parse_dirb(text)
+    urls = {item["url"] for item in parsed["paths"]}
+    assert "http://192.168.10.8:9999/login" in urls
