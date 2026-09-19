@@ -1,0 +1,7 @@
+RESULT: N.A.
+CATEGORY: bruteforce
+TOOL: hydra
+NOTES: WebUI non joignable
+
+---
+timeout

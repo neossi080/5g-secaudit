@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: dos
+NOTES: Plan de contrôle toujours joignable (exemple borné)
+
+---
+ok

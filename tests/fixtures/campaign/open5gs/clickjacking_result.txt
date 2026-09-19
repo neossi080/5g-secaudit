@@ -1,0 +1,8 @@
+RESULT: OUI
+CATEGORY: clickjacking
+TOOL: nikto
+SEVERITY: FAIBLE
+NOTES: X-Frame-Options absent (aligné nikto.txt)
+
+---
+The anti-clickjacking X-Frame-Options header is not present.

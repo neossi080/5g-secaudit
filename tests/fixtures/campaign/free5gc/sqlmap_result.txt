@@ -1,0 +1,6 @@
+RESULT: N.A.
+CATEGORY: sqli
+NOTES: Pas de SQL
+
+---
+n/a

@@ -1,0 +1,7 @@
+RESULT: OUI
+CATEGORY: db_permissions
+SEVERITY: CRITIQUE
+NOTES: Compte MySQL trop privilégié (exemple SHOW GRANTS)
+
+---
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' (extrait d'exemple)

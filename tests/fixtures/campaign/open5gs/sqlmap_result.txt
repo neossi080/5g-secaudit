@@ -1,0 +1,7 @@
+RESULT: N.A.
+CATEGORY: sqli
+TOOL: sqlmap
+NOTES: Cœur MongoDB — injection SQL non applicable
+
+---
+aucune surface SQL identifiée

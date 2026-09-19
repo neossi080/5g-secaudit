@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: dirtraversal
+NOTES: Pas de traversée observée
+
+---
+/

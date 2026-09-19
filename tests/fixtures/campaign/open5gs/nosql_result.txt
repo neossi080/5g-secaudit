@@ -1,0 +1,8 @@
+RESULT: OUI
+CATEGORY: nosqli
+TOOL: pymongo
+SEVERITY: CRITIQUE
+NOTES: Authentification Mongo absente (exemple fidèle au mémoire)
+
+---
+connexion 192.168.10.8:27017 sans identifiants : list_database_names() OK

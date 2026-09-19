@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: dos
+NOTES: Service toujours joignable après le test manuel borné (exemple)
+
+---
+disponibilité WebUI inchangée dans l'exemple

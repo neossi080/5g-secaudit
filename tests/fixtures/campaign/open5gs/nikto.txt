@@ -1,0 +1,15 @@
+- Nikto v2.5.0
+---------------------------------------------------------------------------
++ Target IP:          192.168.10.8
++ Target Hostname:    192.168.10.8
++ Target Port:        9999
++ Start Time:         2024-09-18 10:05:00 (GMT1)
+---------------------------------------------------------------------------
++ Server: nginx/1.18.0 (Ubuntu)
++ /: The anti-clickjacking X-Frame-Options header is not present. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
++ /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/
++ Allowed HTTP Methods: GET, HEAD, POST, OPTIONS
++ OSVDB-3092: /admin/: This might be interesting...
++ /: CVE-2021-23017 might apply depending on the nginx build.
+---------------------------------------------------------------------------
++ 1 host(s) tested

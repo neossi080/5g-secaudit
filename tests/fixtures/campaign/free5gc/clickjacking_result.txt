@@ -1,0 +1,7 @@
+RESULT: OUI
+CATEGORY: clickjacking
+TOOL: nikto
+NOTES: X-Frame-Options absent
+
+---
+header missing

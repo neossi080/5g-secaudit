@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: dirtraversal
+NOTES: Pas de preuve de traversée sur l'exemple Open5GS
+
+---
+payloads ../ sans contenu /etc/passwd

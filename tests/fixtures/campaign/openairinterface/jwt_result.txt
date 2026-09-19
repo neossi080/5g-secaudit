@@ -1,0 +1,6 @@
+RESULT: N.A.
+CATEGORY: jwt
+NOTES: Pas de JWT applicatif dans l'exemple
+
+---
+n/a

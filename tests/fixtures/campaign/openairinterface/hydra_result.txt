@@ -1,0 +1,6 @@
+RESULT: N.A.
+CATEGORY: bruteforce
+NOTES: Pas d'interface WebUI
+
+---
+n/a

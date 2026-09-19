@@ -1,0 +1,7 @@
+RESULT: N.A.
+CATEGORY: dictionary
+TOOL: hydra
+NOTES: WebUI non joignable depuis l'attaquant (exemple)
+
+---
+timeout

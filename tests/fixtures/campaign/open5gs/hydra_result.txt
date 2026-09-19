@@ -1,0 +1,7 @@
+RESULT: N.A.
+CATEGORY: bruteforce
+TOOL: hydra
+NOTES: Non applicable dans l'exemple (WebUI hors périmètre attaquant)
+
+---
+pas de socket retenu pour l'exemple

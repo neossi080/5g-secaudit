@@ -1,0 +1,12 @@
+# Nmap 7.94 scan initiated
+Nmap scan report for 192.168.10.8
+Host is up (0.00042s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.4 (Ubuntu Linux; protocol 2.0)
+9090/tcp open  http    Go-http-client/1.1
+9999/tcp open  abyss   nginx 1.18.0 (Ubuntu)
+MAC Address: 08:00:27:AA:BB:CC (Oracle VirtualBox virtual NIC)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Nmap done: 1 IP address (1 host up) scanned in 12.04 seconds

@@ -1,0 +1,3 @@
+http://192.168.10.8:9999 [200 OK] Title[Open5GS], HTTPServer[nginx/1.18.0], IP[192.168.10.8], Country[RESERVED][ZZ]
+http://192.168.10.8:9090 [200 OK] HTTPServer[Go-http-client/1.1], UncommonHeaders[x-prometheus]
+http://192.168.10.8:3000 [200 OK] Title[Open5GS], HTTPServer[Express], X-Powered-By[Express], IP[192.168.10.8]

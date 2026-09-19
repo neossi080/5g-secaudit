@@ -1,0 +1,7 @@
+RESULT: N.A.
+CATEGORY: dictionary
+TOOL: hydra
+NOTES: WebUI non utilisée pour ce jeu d'exemple (données factices mémoire)
+
+---
+interface non retenue pour le test dictionnaire dans l'exemple
