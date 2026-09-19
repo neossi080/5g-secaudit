@@ -1,0 +1,7 @@
+RESULT: OUI
+CATEGORY: db_permissions
+SEVERITY: CRITIQUE
+NOTES: Mongo sans authentification
+
+---
+list_database_names sans credentials

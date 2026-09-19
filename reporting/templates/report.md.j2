@@ -1,0 +1,63 @@
+# Cadre d'évaluation de la sécurité des réseaux 5G — rapport
+
+**Campagne laboratoire** (RFC1918 uniquement) — sorties d'outils déposées, non relancées par cet outil.
+
+Score de vulnérabilité : somme (poids × 1 si OUI) / somme des poids applicables.
+Les **N.A.** (test non réalisable ou fichier absent) sont exclus du dénominateur.
+
+## Tableau 3.4 — attaque × cœur
+
+{{ matrix_md }}
+
+## Scores par cœur
+
+{{ scores_md }}
+
+Plus le score est **élevé**, plus le cœur est vulnérable *sur les tests applicables*.
+Classement (du moins vulnérable au plus vulnérable) : **{{ ranking|join(' < ') }}**.
+
+## Faiblesses détectées (OUI) et preuves
+
+{% for item in weaknesses %}
+### {{ item.core }} — {{ item.label }}
+
+- Fichier : `{{ item.source_file or '—' }}`
+- Outil (déclaré) : {{ item.tool or '—' }}
+- Notes : {{ item.notes or '—' }}
+
+```
+{{ item.evidence or '(pas de preuve textuelle)' }}
+```
+
+{% else %}
+Aucune catégorie en OUI dans cette campagne.
+{% endfor %}
+
+## Contre-mesures recommandées
+
+{% for block in countermeasure_blocks %}
+### {{ block.label }}
+
+{% if block.affected %}Cœurs concernés : {{ block.affected|join(', ') }}
+{% else %}Aucun OUI sur cette campagne (rappel préventif).
+{% endif %}
+{% for tip in block.tips %}- {{ tip }}
+{% endfor %}
+
+{% endfor %}
+
+## Recon / webscan (fichiers déposés)
+
+{% for core in cores %}
+### {{ core.name }}
+
+- Nmap ports ouverts : {{ core.open_ports_summary }}
+- WhatWeb : {{ core.whatweb_summary }}
+- Dirb chemins : {{ core.dirb_count }}
+- Nikto en-têtes manquants : {{ core.nikto_headers }}
+
+{% endfor %}
+
+---
+
+*Outil 5g-secaudit — V1 reporting. WhatWeb : lancer avec `--color=never` pour ne pas casser le parseur.*

@@ -1,0 +1,7 @@
+RESULT: NON
+CATEGORY: sqli
+TOOL: sqlmap
+NOTES: Détection uniquement, pas d'injection confirmée (exemple)
+
+---
+sqlmap: no injection found (exemple)

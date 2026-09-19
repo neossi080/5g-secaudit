@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: jwt
+NOTES: Secret non cassé avec wordlist bornée (exemple)
+
+---
+jwt_tool : no match

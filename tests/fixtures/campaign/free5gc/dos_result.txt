@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: dos
+NOTES: Pas d'indisponibilité mesurée
+
+---
+ok

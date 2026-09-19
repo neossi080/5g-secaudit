@@ -1,0 +1,30 @@
+network:
+  cidr: 192.168.10.0/24
+  attacker_ip: 192.168.10.13
+
+cores:
+  open5gs:
+    ip: 192.168.10.8
+    webui_port: 3000
+    metrics_port: 9090
+    db:
+      type: mongodb
+      port: 27017
+    ran_simulator_ip: 192.168.10.9
+
+  free5gc:
+    ip: 192.168.70.132
+    webui_port: 5000
+    db:
+      type: mongodb
+      port: 27017
+    integrity_algorithm: NIA2
+
+  openairinterface:
+    ip: 192.168.70.129
+    amf_ip: 192.168.70.132
+    smf_ip: 192.168.70.133
+    upf_ip: 192.168.70.134
+    db:
+      type: mysql
+      name: oai_db

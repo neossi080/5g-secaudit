@@ -1,0 +1,7 @@
+RESULT: OUI
+CATEGORY: dirtraversal
+SEVERITY: MOYEN
+NOTES: Preuve de concept lecture (données factices, mémoire § OAI)
+
+---
+GET .../..../..../etc/passwd → root:x:0:0: (extrait tronqué)

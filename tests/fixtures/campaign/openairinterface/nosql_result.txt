@@ -1,0 +1,6 @@
+RESULT: N.A.
+CATEGORY: nosqli
+NOTES: Base MySQL, pas Mongo
+
+---
+n/a

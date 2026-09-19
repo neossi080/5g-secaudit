@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: db_permissions
+NOTES: Auth Mongo active (exemple)
+
+---
+unauthorized

@@ -1,0 +1,21 @@
+-----------------
+DIRB v2.22
+By The Dark Raver
+-----------------
+
+START_TIME: Wed Sep 18 10:00:00 2024
+URL_BASE: http://192.168.10.8:9999/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+
+-----------------
+
+GENERATED WORDS: 4612
+
+---- Scanning URL: http://192.168.10.8:9999/ ----
++ http://192.168.10.8:9999/login (CODE:200|SIZE:2048)
++ http://192.168.10.8:9999/api (CODE:200|SIZE:128)
+==> DIRECTORY: http://192.168.10.8:9999/css/
+
+-----------------
+END_TIME: Wed Sep 18 10:02:00 2024
+DOWNLOADED: 4612 - FOUND: 2

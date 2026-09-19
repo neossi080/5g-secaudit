@@ -1,0 +1,6 @@
+RESULT: N.A.
+CATEGORY: clickjacking
+NOTES: Pas d'interface HTTP d'admin exposée dans l'exemple
+
+---
+n/a

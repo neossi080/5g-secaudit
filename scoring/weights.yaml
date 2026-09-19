@@ -1,0 +1,31 @@
+categories:
+  dictionary:
+    weight: 2
+    label: "Attaque par dictionnaire"
+  bruteforce:
+    weight: 2
+    label: "Force brute"
+  sqli:
+    weight: 3
+    label: "Injection SQL"
+  nosqli:
+    weight: 3
+    label: "Injection NoSQL"
+  jwt:
+    weight: 2
+    label: "Robustesse JWT"
+  dirtraversal:
+    weight: 2
+    label: "Traversée de répertoire"
+  clickjacking:
+    weight: 1
+    label: "Détournement de clics"
+  dos:
+    weight: 2
+    label: "DoS / DDoS"
+  db_permissions:
+    weight: 3
+    label: "Fuite d'autorisations BDD"
+
+# score = Σ (poids × 1 si OUI sinon 0) / Σ poids des catégories applicables (OUI ou NON).
+# N.A. et fichiers absents sont exclus du numérateur et du dénominateur.

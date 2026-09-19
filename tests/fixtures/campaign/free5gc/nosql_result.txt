@@ -1,0 +1,6 @@
+RESULT: NON
+CATEGORY: nosqli
+NOTES: Authentification Mongo exigée dans cet exemple Free5GC
+
+---
+auth failed without credentials
