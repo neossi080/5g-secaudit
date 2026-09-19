@@ -12,6 +12,22 @@ NIKTO_FILENAME = "nikto.txt"
 WHATWEB_FILENAME = "whatweb.txt"
 DIRB_FILENAME = "dirb.txt"
 
+_HEADER_CANONICAL: dict[str, str] = {
+    "x-frame-options": "X-Frame-Options",
+    "x-content-type-options": "X-Content-Type-Options",
+    "strict-transport-security": "Strict-Transport-Security",
+    "content-security-policy": "Content-Security-Policy",
+    "referrer-policy": "Referrer-Policy",
+    "permissions-policy": "Permissions-Policy",
+}
+
+# Format Nikto actuel : "Suggested security header missing: x-frame-options"
+_SUGGESTED_MISSING = re.compile(
+    r"Suggested security header missing:\s*(?P<header>[\w-]+)",
+    re.I,
+)
+
+# Anciennes formulations Nikto (encore présentes dans certaines versions)
 _MISSING_HEADER_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "X-Frame-Options",
@@ -131,10 +147,22 @@ def parse_dirb(text: str) -> dict[str, Any]:
     }
 
 
+def _canonical_header(raw: str) -> str:
+    key = raw.strip().lower()
+    return _HEADER_CANONICAL.get(key, "-".join(part.capitalize() for part in key.split("-")))
+
+
 def parse_nikto(text: str) -> dict[str, Any]:
     """Extrait en-têtes manquants, méthodes HTTP, identifiants CVE/OSVDB."""
     missing_headers: list[str] = []
     seen_headers: set[str] = set()
+
+    for match in _SUGGESTED_MISSING.finditer(text):
+        header = _canonical_header(match.group("header"))
+        if header not in seen_headers:
+            missing_headers.append(header)
+            seen_headers.add(header)
+
     for header, pattern in _MISSING_HEADER_PATTERNS:
         if pattern.search(text) and header not in seen_headers:
             missing_headers.append(header)

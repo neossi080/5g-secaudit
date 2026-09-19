@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import typer
+from dotenv import load_dotenv
 from rich.console import Console
 
 from core.guardrails import (
@@ -13,10 +14,15 @@ from core.guardrails import (
     assert_rfc1918_target,
     resolve_active_test_gate,
 )
+from core.runner import CommandRunner
+from core.target import load_targets
+from modules.clickjacking import check_clickjacking
+from modules.db_permissions import audit_mongodb, audit_mysql
 from reporting.generate_report import generate
 
 app = typer.Typer(help="Cadre d'évaluation 5G labo : parseurs + score + rapport (pas d'outils offensifs).")
 console = Console()
+load_dotenv("config/.env")
 
 
 @app.command()
@@ -68,6 +74,77 @@ def run(
     out = output / core
     paths = generate(raw_outputs, out, cores=[core])
     console.print(f"[green]{profile}[/green] rapport {paths['markdown']}")
+
+
+@app.command("headers")
+def headers_cmd(
+    url: str = typer.Option(..., "--url", help="http://IPv4-RFC1918:port"),
+    write: Path | None = typer.Option(
+        None,
+        "--write",
+        help="Écrit un clickjacking_result.txt (RESULT: OUI/NON/N.A.)",
+    ),
+) -> None:
+    """GET unique : X-Frame-Options / CSP frame-ancestors. RFC1918, pas de flag d'autorisation."""
+    runner = CommandRunner()
+    try:
+        check = check_clickjacking(url, runner=runner)
+    except PublicTargetError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=2)
+    color = "red" if check.result == "OUI" else "green" if check.result == "NON" else "yellow"
+    console.print(f"[{color}]{check.result}[/{color}] {check.notes}")
+    console.print(check.evidence)
+    if write:
+        write.parent.mkdir(parents=True, exist_ok=True)
+        write.write_text(check.result_file_text(), encoding="utf-8")
+        console.print(f"Écrit {write}")
+
+
+@app.command("db-audit")
+def db_audit_cmd(
+    core: str = typer.Option(..., "--core", help="Nom dans config/targets.yaml"),
+    targets: Path = typer.Option(Path("config/targets.yaml"), "--targets"),
+    write: Path | None = typer.Option(
+        None,
+        "--write",
+        help="Dossier où écrire db_permissions_raw.txt",
+    ),
+) -> None:
+    """Lecture seule : Mongo list_database_names sans auth, ou MySQL SHOW GRANTS."""
+    if not targets.is_file():
+        raise typer.BadParameter(f"Fichier cibles introuvable : {targets}")
+    cfg = load_targets(targets)
+    if core not in cfg.cores:
+        raise typer.BadParameter(f"Cœur inconnu : {core}")
+    spec = cfg.cores[core]
+    runner = CommandRunner()
+    db = spec.db
+    if db is None:
+        raise typer.BadParameter(f"Pas de bloc db pour {core}")
+    engine = db.type.lower()
+    try:
+        if engine in {"mongodb", "mongo"}:
+            audit = audit_mongodb(spec.ip, port=db.port or 27017, runner=runner)
+        elif engine in {"mysql", "mariadb"}:
+            audit = audit_mysql(
+                spec.ip,
+                database=db.name,
+                runner=runner,
+            )
+        else:
+            raise typer.BadParameter(f"Type de base non géré : {db.type}")
+    except PublicTargetError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=2)
+    color = "red" if audit.result == "OUI" else "green" if audit.result == "NON" else "yellow"
+    console.print(f"[{color}]{audit.result}[/{color}] {audit.severity} {audit.notes}")
+    console.print(audit.evidence)
+    if write:
+        write.mkdir(parents=True, exist_ok=True)
+        path = write / "db_permissions_raw.txt"
+        path.write_text(audit.result_file_text(), encoding="utf-8")
+        console.print(f"Écrit {path}")
 
 
 @app.command()

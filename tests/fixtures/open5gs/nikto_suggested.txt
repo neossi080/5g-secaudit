@@ -1,0 +1,10 @@
+- Nikto v2.5.0
++ Target IP:          192.168.10.8
++ Target Port:        3000
++ Server: Express
++ Suggested security header missing: x-frame-options
++ Suggested security header missing: content-security-policy
++ Suggested security header missing: x-content-type-options
++ Suggested security header missing: strict-transport-security
++ Suggested security header missing: referrer-policy
++ Suggested security header missing: permissions-policy

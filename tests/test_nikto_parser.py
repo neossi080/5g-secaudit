@@ -23,6 +23,18 @@ def test_parse_nikto_missing_headers_methods_cve() -> None:
     assert "OSVDB-3092" in parsed["osvdb"]
 
 
+def test_parse_nikto_suggested_security_header_missing() -> None:
+    text = (FIXTURES / "nikto_suggested.txt").read_text(encoding="utf-8")
+    parsed = parse_nikto(text)
+    assert parsed["target_port"] == 3000
+    assert "X-Frame-Options" in parsed["missing_headers"]
+    assert "Content-Security-Policy" in parsed["missing_headers"]
+    assert "X-Content-Type-Options" in parsed["missing_headers"]
+    assert "Strict-Transport-Security" in parsed["missing_headers"]
+    assert "Referrer-Policy" in parsed["missing_headers"]
+    assert "Permissions-Policy" in parsed["missing_headers"]
+
+
 def test_parse_nikto_empty() -> None:
     parsed = parse_nikto("")
     assert parsed["missing_headers"] == []

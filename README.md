@@ -3,6 +3,7 @@
 Cadre d'évaluation de la sécurité des **cœurs 5G de laboratoire** (mémoire ENSPY/UY1, cas Cameroun).
 Cette V1 **n'exécute pas** Nmap, Nikto, Hydra, sqlmap, Slowloris ni jwt_tool : elle agrège les sorties
 que vous déposez, calcule un score, et génère un rapport au format du **tableau 3.4**.
+Les seules requêtes réseau optionnelles sont un **GET d'en-têtes HTTP** et un **audit BDD en lecture**.
 
 Périmètre : machines virtuelles que vous contrôlez, adresses **RFC1918** uniquement.
 
@@ -69,8 +70,16 @@ python cli.py run --core open5gs --profile safe --output reports/
 python cli.py check-target 192.168.10.8
 ```
 
-`profile=full` est prévu pour de futurs GET d'en-têtes / lectures BDD ; sans
-`--i-am-authorized-to-test-this-target` **et** `LAB_AUTHORIZATION=confirmed`, il reste en parse seul.
+`profile=full` reste du parse seul pour l'instant (les checks live ont leurs commandes dédiées).
+
+```bash
+# GET d'en-têtes (RFC1918 uniquement, pas de flag d'autorisation)
+python cli.py headers --url http://192.168.10.8:3000 \
+  --write raw_outputs/open5gs/clickjacking_result.txt
+
+# Audit BDD lecture seule (Mongo sans auth, ou SHOW GRANTS MySQL)
+python cli.py db-audit --core open5gs --write raw_outputs/open5gs
+```
 
 ## Score de vulnérabilité (méthode pour le jury)
 
